@@ -18,7 +18,7 @@ jobs:
 
       - name: Install dependencies
         shell: bash
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Run tests
         shell: bash
@@ -32,6 +32,9 @@ jobs:
         shell: bash
         run: bun run lint
 
+      - name: Run type check
+        shell: bash
+        run: bun run typecheck
 
   automerge:
     runs-on: ubuntu-latest

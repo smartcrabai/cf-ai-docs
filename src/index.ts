@@ -108,7 +108,8 @@ export async function handleRequest(
 			const actor = await authenticateRequest(request, env);
 			const server = createDocsMcpServer(env, actor);
 			return await createMcpHandler(
-				server,
+				// agents pins its own copy of the MCP SDK, so TypeScript sees two unrelated McpServer classes.
+				server as unknown as Parameters<typeof createMcpHandler>[0],
 				buildMcpHandlerOptions(request, env, actor),
 			)(request, env, ctx);
 		}

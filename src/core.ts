@@ -143,12 +143,7 @@ export type AuditLogInput = z.infer<typeof AuditLogInputSchema>;
 export type GetIndexStatusInput = z.infer<typeof GetIndexStatusInputSchema>;
 
 type ProposalStatus =
-	| "pending"
-	| "applying"
-	| "applied"
-	| "rejected"
-	| "conflict"
-	| "failed";
+	"pending" | "applying" | "applied" | "rejected" | "conflict" | "failed";
 
 type ProposalOperation = "create" | "update" | "delete";
 
@@ -676,7 +671,7 @@ export async function applyUpdate(
 
 	const metadata = parseJsonObject(proposal.metadata_json);
 	let applyResult: Record<string, unknown>;
-	let appliedDocumentId = proposal.document_id;
+	let appliedDocumentId: string | null;
 	try {
 		if (proposal.operation === "delete") {
 			if (!current) {
