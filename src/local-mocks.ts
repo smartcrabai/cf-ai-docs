@@ -773,7 +773,6 @@ class LocalD1Database {
 		}
 		if (sql.includes("actor = ?")) {
 			const actor = String(bindings[bindingIndex]);
-			bindingIndex += 1;
 			rows = rows.filter((row) => row.actor === actor);
 		}
 

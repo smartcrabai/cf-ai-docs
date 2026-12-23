@@ -9,24 +9,20 @@
 		"dev": "wrangler dev",
 		"dev:mock": "bun --hot src/local-dev.ts",
 		"e2e:mock": "bash scripts/e2e_runn_mock.sh",
-		"fmt": "biome format --write ./src package.json biome.json wrangler.jsonc .claude/settings.json",
-		"fmt:check": "biome format ./src package.json biome.json wrangler.jsonc .claude/settings.json",
-		"lint": "oxlint ./src",
-		"lint:fix": "oxlint --fix ./src",
+		"fmt": "bun fmt --no-script",
+		"fmt:check": "bun fmt --no-script --check",
+		"lint": "bun lint --no-script --max-warnings=0 ./src",
+		"lint:fix": "bun lint --no-script --fix ./src",
 		"test": "bun test",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "bun check"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.1",
 		"@cloudflare/workers-types": "5.20260815.1",
 		"@types/bun": "latest",
-		"oxlint": "1.78.0",
-		"typescript": "7.0.2",
 		"wrangler": "4.123.0"
 	},
 	"dependencies": {
 		"@modelcontextprotocol/sdk": "^1.29.0",
-		"@typescript/native-preview": "^7.0.0-dev.20260630.1",
 		"agents": "^0.17.3",
 		"jose": "^6.2.3",
 		"zod": "^4.4.3"
