@@ -17,13 +17,13 @@
 		"typecheck": "bun check"
 	},
 	"devDependencies": {
-		"@cloudflare/workers-types": "5.20260815.1",
+		"@cloudflare/workers-types": "5.20261217.1",
 		"@types/bun": "latest",
-		"wrangler": "4.123.0"
+		"wrangler": "4.177.0"
 	},
 	"dependencies": {
 		"@modelcontextprotocol/sdk": "^1.29.0",
-		"agents": "^0.17.3",
+		"agents": "^0.38.0",
 		"jose": "^6.2.3",
 		"zod": "^4.4.3"
 	}
